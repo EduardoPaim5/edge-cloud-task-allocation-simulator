@@ -1,0 +1,24 @@
+{
+  "name": "cloud_expensive",
+  "description": "Nuvem com custo elevado para avaliar impacto financeiro.",
+  "seed": 5,
+  "objective_weights": {
+    "sla": 0.38,
+    "latency": 0.17,
+    "cost": 0.35,
+    "energy": 0.10
+  },
+  "nodes": [
+    {"id": "edge-1", "kind": "edge", "cpu_cores": 4, "memory_gb": 8, "compute_units_per_second": 44, "base_latency_ms": 20, "bandwidth_mbps": 110, "energy_watts": 80, "cost_per_second": 0.009, "availability": 0.98},
+    {"id": "edge-2", "kind": "edge", "cpu_cores": 4, "memory_gb": 8, "compute_units_per_second": 40, "base_latency_ms": 25, "bandwidth_mbps": 105, "energy_watts": 78, "cost_per_second": 0.009, "availability": 0.97},
+    {"id": "cloud-premium", "kind": "cloud", "cpu_cores": 32, "memory_gb": 128, "compute_units_per_second": 170, "base_latency_ms": 90, "bandwidth_mbps": 260, "energy_watts": 290, "cost_per_second": 0.09, "availability": 1.0}
+  ],
+  "tasks": [
+    {"id": "t01", "arrival_time": 0, "compute_units": 80, "memory_gb": 1.2, "input_mb": 8, "output_mb": 2, "deadline_ms": 3000, "priority": 2},
+    {"id": "t02", "arrival_time": 0.2, "compute_units": 120, "memory_gb": 1.8, "input_mb": 12, "output_mb": 4, "deadline_ms": 4000, "priority": 2},
+    {"id": "t03", "arrival_time": 0.4, "compute_units": 150, "memory_gb": 2.0, "input_mb": 16, "output_mb": 5, "deadline_ms": 4700, "priority": 1},
+    {"id": "t04", "arrival_time": 0.6, "compute_units": 50, "memory_gb": 1.0, "input_mb": 6, "output_mb": 1, "deadline_ms": 2000, "priority": 4},
+    {"id": "t05", "arrival_time": 0.8, "compute_units": 210, "memory_gb": 4.0, "input_mb": 20, "output_mb": 7, "deadline_ms": 5800, "priority": 1},
+    {"id": "t06", "arrival_time": 1.0, "compute_units": 65, "memory_gb": 1.1, "input_mb": 7, "output_mb": 2, "deadline_ms": 2400, "priority": 3}
+  ]
+}

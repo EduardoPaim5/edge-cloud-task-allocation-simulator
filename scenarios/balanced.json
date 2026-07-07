@@ -1,0 +1,59 @@
+{
+  "name": "balanced",
+  "description": "Cenario equilibrado com bordas e nuvem em condicoes razoaveis.",
+  "seed": 1,
+  "objective_weights": {
+    "sla": 0.45,
+    "latency": 0.25,
+    "cost": 0.15,
+    "energy": 0.15
+  },
+  "nodes": [
+    {
+      "id": "edge-1",
+      "kind": "edge",
+      "cpu_cores": 4,
+      "memory_gb": 8,
+      "compute_units_per_second": 42,
+      "base_latency_ms": 18,
+      "bandwidth_mbps": 120,
+      "energy_watts": 85,
+      "cost_per_second": 0.012,
+      "availability": 0.98
+    },
+    {
+      "id": "edge-2",
+      "kind": "edge",
+      "cpu_cores": 4,
+      "memory_gb": 8,
+      "compute_units_per_second": 38,
+      "base_latency_ms": 24,
+      "bandwidth_mbps": 100,
+      "energy_watts": 78,
+      "cost_per_second": 0.011,
+      "availability": 0.97
+    },
+    {
+      "id": "cloud-1",
+      "kind": "cloud",
+      "cpu_cores": 16,
+      "memory_gb": 64,
+      "compute_units_per_second": 115,
+      "base_latency_ms": 82,
+      "bandwidth_mbps": 220,
+      "energy_watts": 210,
+      "cost_per_second": 0.028,
+      "availability": 1.0
+    }
+  ],
+  "tasks": [
+    {"id": "t01", "arrival_time": 0, "compute_units": 90, "memory_gb": 1.2, "input_mb": 16, "output_mb": 4, "deadline_ms": 3500, "priority": 2},
+    {"id": "t02", "arrival_time": 0.2, "compute_units": 60, "memory_gb": 1.0, "input_mb": 8, "output_mb": 2, "deadline_ms": 2500, "priority": 3},
+    {"id": "t03", "arrival_time": 0.4, "compute_units": 150, "memory_gb": 2.5, "input_mb": 20, "output_mb": 8, "deadline_ms": 4200, "priority": 2},
+    {"id": "t04", "arrival_time": 0.7, "compute_units": 45, "memory_gb": 0.8, "input_mb": 6, "output_mb": 1, "deadline_ms": 1800, "priority": 4},
+    {"id": "t05", "arrival_time": 1.0, "compute_units": 130, "memory_gb": 2.0, "input_mb": 12, "output_mb": 4, "deadline_ms": 3700, "priority": 2},
+    {"id": "t06", "arrival_time": 1.2, "compute_units": 210, "memory_gb": 3.5, "input_mb": 25, "output_mb": 12, "deadline_ms": 5200, "priority": 1},
+    {"id": "t07", "arrival_time": 1.5, "compute_units": 55, "memory_gb": 1.0, "input_mb": 10, "output_mb": 3, "deadline_ms": 2200, "priority": 3},
+    {"id": "t08", "arrival_time": 1.8, "compute_units": 170, "memory_gb": 2.8, "input_mb": 18, "output_mb": 5, "deadline_ms": 4400, "priority": 2}
+  ]
+}

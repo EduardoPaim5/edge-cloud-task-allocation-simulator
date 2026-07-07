@@ -1,0 +1,20 @@
+[project]
+name = "edge-cloud-task-allocation-simulator"
+version = "0.1.0"
+description = "Mini-simulador reprodutivel de alocacao de tarefas em Edge-Cloud com planejador agentic offline."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Eduardo Paim" }
+]
+dependencies = []
+
+[project.scripts]
+edgecloudsim = "edgecloudsim.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

@@ -1,0 +1,24 @@
+{
+  "name": "latency_critical",
+  "description": "Tarefas com deadlines curtos para avaliar sensibilidade a latencia.",
+  "seed": 3,
+  "objective_weights": {
+    "sla": 0.5,
+    "latency": 0.35,
+    "cost": 0.08,
+    "energy": 0.07
+  },
+  "nodes": [
+    {"id": "edge-fast-1", "kind": "edge", "cpu_cores": 4, "memory_gb": 8, "compute_units_per_second": 58, "base_latency_ms": 8, "bandwidth_mbps": 160, "energy_watts": 95, "cost_per_second": 0.014, "availability": 0.99},
+    {"id": "edge-fast-2", "kind": "edge", "cpu_cores": 4, "memory_gb": 8, "compute_units_per_second": 54, "base_latency_ms": 10, "bandwidth_mbps": 150, "energy_watts": 92, "cost_per_second": 0.014, "availability": 0.98},
+    {"id": "cloud-distant", "kind": "cloud", "cpu_cores": 32, "memory_gb": 128, "compute_units_per_second": 180, "base_latency_ms": 180, "bandwidth_mbps": 260, "energy_watts": 310, "cost_per_second": 0.034, "availability": 1.0}
+  ],
+  "tasks": [
+    {"id": "t01", "arrival_time": 0, "compute_units": 45, "memory_gb": 1.0, "input_mb": 4, "output_mb": 1, "deadline_ms": 1200, "priority": 5},
+    {"id": "t02", "arrival_time": 0.2, "compute_units": 55, "memory_gb": 1.0, "input_mb": 5, "output_mb": 1, "deadline_ms": 1300, "priority": 5},
+    {"id": "t03", "arrival_time": 0.4, "compute_units": 70, "memory_gb": 1.4, "input_mb": 6, "output_mb": 2, "deadline_ms": 1600, "priority": 4},
+    {"id": "t04", "arrival_time": 0.6, "compute_units": 35, "memory_gb": 0.8, "input_mb": 3, "output_mb": 1, "deadline_ms": 950, "priority": 5},
+    {"id": "t05", "arrival_time": 0.8, "compute_units": 80, "memory_gb": 1.6, "input_mb": 8, "output_mb": 2, "deadline_ms": 1800, "priority": 4},
+    {"id": "t06", "arrival_time": 1.0, "compute_units": 48, "memory_gb": 1.0, "input_mb": 4, "output_mb": 1, "deadline_ms": 1100, "priority": 5}
+  ]
+}

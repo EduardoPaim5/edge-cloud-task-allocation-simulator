@@ -1,0 +1,26 @@
+{
+  "name": "edge_overload",
+  "description": "Bordas com poucos recursos para avaliar saturacao e fallback para nuvem.",
+  "seed": 2,
+  "objective_weights": {
+    "sla": 0.45,
+    "latency": 0.2,
+    "cost": 0.2,
+    "energy": 0.15
+  },
+  "nodes": [
+    {"id": "edge-small-1", "kind": "edge", "cpu_cores": 2, "memory_gb": 3, "compute_units_per_second": 22, "base_latency_ms": 12, "bandwidth_mbps": 90, "energy_watts": 52, "cost_per_second": 0.008, "availability": 0.96},
+    {"id": "edge-small-2", "kind": "edge", "cpu_cores": 2, "memory_gb": 3, "compute_units_per_second": 20, "base_latency_ms": 16, "bandwidth_mbps": 80, "energy_watts": 50, "cost_per_second": 0.008, "availability": 0.95},
+    {"id": "cloud-main", "kind": "cloud", "cpu_cores": 24, "memory_gb": 96, "compute_units_per_second": 140, "base_latency_ms": 95, "bandwidth_mbps": 260, "energy_watts": 260, "cost_per_second": 0.03, "availability": 1.0}
+  ],
+  "tasks": [
+    {"id": "t01", "arrival_time": 0, "compute_units": 160, "memory_gb": 2.5, "input_mb": 14, "output_mb": 6, "deadline_ms": 4200, "priority": 2},
+    {"id": "t02", "arrival_time": 0.1, "compute_units": 170, "memory_gb": 2.7, "input_mb": 16, "output_mb": 5, "deadline_ms": 4300, "priority": 2},
+    {"id": "t03", "arrival_time": 0.2, "compute_units": 185, "memory_gb": 2.9, "input_mb": 18, "output_mb": 7, "deadline_ms": 4500, "priority": 2},
+    {"id": "t04", "arrival_time": 0.3, "compute_units": 120, "memory_gb": 1.8, "input_mb": 10, "output_mb": 4, "deadline_ms": 3200, "priority": 3},
+    {"id": "t05", "arrival_time": 0.4, "compute_units": 95, "memory_gb": 1.5, "input_mb": 8, "output_mb": 3, "deadline_ms": 2600, "priority": 4},
+    {"id": "t06", "arrival_time": 0.5, "compute_units": 210, "memory_gb": 4.5, "input_mb": 20, "output_mb": 8, "deadline_ms": 5200, "priority": 1},
+    {"id": "t07", "arrival_time": 0.6, "compute_units": 75, "memory_gb": 1.2, "input_mb": 7, "output_mb": 2, "deadline_ms": 2400, "priority": 3},
+    {"id": "t08", "arrival_time": 0.7, "compute_units": 260, "memory_gb": 5.0, "input_mb": 24, "output_mb": 9, "deadline_ms": 6200, "priority": 1}
+  ]
+}

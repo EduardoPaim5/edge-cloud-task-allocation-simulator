@@ -1,0 +1,25 @@
+{
+  "name": "high_priority_mix",
+  "description": "Mistura de tarefas criticas e normais para avaliar prioridades.",
+  "seed": 6,
+  "objective_weights": {
+    "sla": 0.48,
+    "latency": 0.27,
+    "cost": 0.13,
+    "energy": 0.12
+  },
+  "nodes": [
+    {"id": "edge-priority-1", "kind": "edge", "cpu_cores": 4, "memory_gb": 8, "compute_units_per_second": 50, "base_latency_ms": 14, "bandwidth_mbps": 140, "energy_watts": 88, "cost_per_second": 0.013, "availability": 0.98},
+    {"id": "edge-priority-2", "kind": "edge", "cpu_cores": 4, "memory_gb": 8, "compute_units_per_second": 46, "base_latency_ms": 18, "bandwidth_mbps": 125, "energy_watts": 82, "cost_per_second": 0.012, "availability": 0.98},
+    {"id": "cloud-backup", "kind": "cloud", "cpu_cores": 24, "memory_gb": 96, "compute_units_per_second": 155, "base_latency_ms": 105, "bandwidth_mbps": 250, "energy_watts": 275, "cost_per_second": 0.031, "availability": 1.0}
+  ],
+  "tasks": [
+    {"id": "critical-01", "arrival_time": 0, "compute_units": 55, "memory_gb": 1.0, "input_mb": 5, "output_mb": 1, "deadline_ms": 1300, "priority": 5},
+    {"id": "normal-01", "arrival_time": 0.1, "compute_units": 180, "memory_gb": 3.0, "input_mb": 18, "output_mb": 6, "deadline_ms": 5200, "priority": 1},
+    {"id": "critical-02", "arrival_time": 0.2, "compute_units": 60, "memory_gb": 1.0, "input_mb": 6, "output_mb": 1, "deadline_ms": 1400, "priority": 5},
+    {"id": "normal-02", "arrival_time": 0.4, "compute_units": 160, "memory_gb": 2.5, "input_mb": 16, "output_mb": 5, "deadline_ms": 4800, "priority": 1},
+    {"id": "critical-03", "arrival_time": 0.6, "compute_units": 70, "memory_gb": 1.4, "input_mb": 7, "output_mb": 2, "deadline_ms": 1700, "priority": 4},
+    {"id": "batch-01", "arrival_time": 0.8, "compute_units": 240, "memory_gb": 4.2, "input_mb": 28, "output_mb": 10, "deadline_ms": 7000, "priority": 1},
+    {"id": "critical-04", "arrival_time": 1.0, "compute_units": 45, "memory_gb": 0.8, "input_mb": 4, "output_mb": 1, "deadline_ms": 1100, "priority": 5}
+  ]
+}
